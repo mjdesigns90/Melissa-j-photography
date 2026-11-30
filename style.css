@@ -222,7 +222,7 @@ a {
   text-align: center;
 }
 
-.intro h2 {
+.intro h1 {
   margin: 0;
 
   color: var(--teal);
@@ -235,7 +235,7 @@ a {
   letter-spacing: -.04em;
 }
 
-.intro h2 em {
+.intro h1 em {
   font-weight: 400;
   font-style: italic;
 }
@@ -793,7 +793,7 @@ footer {
     letter-spacing: .18em;
   }
 
-  .intro h2 {
+  .intro h1 {
     margin: 0;
 
     font-size: 2.35rem;
@@ -802,7 +802,7 @@ footer {
     letter-spacing: -.035em;
   }
 
-  .intro h2 em {
+  .intro h1 em {
     display: block;
 
     margin-top: 7px;
