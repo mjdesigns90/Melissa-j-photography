@@ -1,0 +1,4 @@
+/* Avoid isolated last words while leaving deliberate heading breaks intact. */
+main :where(h1, h2, h3) { text-wrap: balance; }
+main :where(p, figcaption, article li) { text-wrap: pretty; }
+main .intro-story-line { white-space: nowrap; }
