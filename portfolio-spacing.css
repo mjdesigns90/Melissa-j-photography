@@ -1,0 +1,50 @@
+/* Center partial rows and leave each photo at its original proportions. */
+.portfolio-section .gallery {
+  --photo-gap: clamp(8px, 1vw, 12px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--photo-gap);
+}
+.gallery > .photo {
+  flex: 0 0 calc((100% - var(--photo-gap)) / 2);
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+}
+.gallery > .photo-wide:only-child {
+  flex-basis: min(100%, 820px);
+}
+.gallery > :is(.photo-tall:not([data-photo-shape="landscape"]), .photo[data-photo-shape="portrait"]):not(.photo-full) {
+  flex-basis: calc((100% - 3 * var(--photo-gap)) / 4);
+}
+.gallery > .photo-full {
+  flex-basis: 100%;
+}
+.gallery > .photo > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.gallery > .photo:hover > img {
+  transform: none;
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .gallery > :is(.photo-tall:not([data-photo-shape="landscape"]), .photo[data-photo-shape="portrait"]):not(.photo-full) {
+    flex-basis: calc((100% - var(--photo-gap)) / 2);
+  }
+  .gallery > .photo-wide:not([data-photo-shape="portrait"]) {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .portfolio-section .gallery { --photo-gap: 8px; }
+  .gallery > .photo,
+  .gallery > .photo-wide:only-child,
+  .gallery > :is(.photo-tall:not([data-photo-shape="landscape"]), .photo[data-photo-shape="portrait"]),
+  .gallery > .photo-full { flex-basis: 100%; }
+}
