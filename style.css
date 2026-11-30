@@ -987,3 +987,12 @@ footer {
   }
 
 }
+
+/* Keep the italic part of the intro heading together at every width. */
+.intro { container-type: inline-size; }
+.intro .intro-story-line {
+  display: block;
+  white-space: nowrap;
+  font-size: min(1em, 7.5vw, 3.9rem);
+  font-size: min(1em, 8.4cqi);
+}
